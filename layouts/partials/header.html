@@ -1,0 +1,14 @@
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="{{ "/" | relURL }}">
+      <span class="brand__name">{{ .Site.Params.owner }}</span>
+      <span class="brand__no">{{ .Site.Params.drawingNo }}</span>
+    </a>
+    <nav class="nav">
+      {{ range .Site.Menus.main }}
+        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{ end }}
+      <a class="nav__repo" href="{{ .Site.Params.repo }}" rel="noopener">{{ .Site.Params.repoLabel }}</a>
+    </nav>
+  </div>
+</header>

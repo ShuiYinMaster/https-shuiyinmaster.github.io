@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="post">
+  <div class="post__meta">
+    {{ .Date.Format "2006-01-02" }}
+    {{ with .Params.version }} · v{{ . }}{{ end }}
+    {{ with .Params.platform }} · {{ . }}{{ end }}
+    {{ if .Params.tags }} · {{ delimit .Params.tags " / " }}{{ end }}
+  </div>
+  <h1 class="post__title">{{ .Title }}</h1>
+  {{ with .Params.repo }}
+    <p class="post__meta"><a href="{{ . }}" rel="noopener">源码与发布页 →</a></p>
+  {{ end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+
+{{ partial "comments.html" . }}
+{{ end }}

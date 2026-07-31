@@ -1,0 +1,48 @@
+{{ $sys := .Site.Params.commentSystem | default "none" }}
+
+{{ if eq $sys "giscus" }}
+  {{ $g := .Site.Params.giscus }}
+  <section class="comments" id="comments">
+    <h2 class="comments__label">
+      讨论
+      <span class="comments__hint">用 GitHub 账号登录后可评论</span>
+    </h2>
+    <script src="https://giscus.app/client.js"
+            data-repo="{{ $g.repo }}"
+            data-repo-id="{{ $g.repoId }}"
+            data-category="{{ $g.category }}"
+            data-category-id="{{ $g.categoryId }}"
+            data-mapping="{{ $g.mapping }}"
+            data-strict="0"
+            data-reactions-enabled="{{ $g.reactions }}"
+            data-emit-metadata="0"
+            data-input-position="{{ $g.inputPosition }}"
+            data-theme="preferred_color_scheme"
+            data-lang="{{ $g.lang }}"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+    <noscript>评论区需要启用 JavaScript。</noscript>
+  </section>
+{{ end }}
+
+{{ if eq $sys "twikoo" }}
+  <section class="comments" id="comments">
+    <h2 class="comments__label">
+      讨论
+      <span class="comments__hint">无需注册，填个昵称就能留言</span>
+    </h2>
+    <div id="tcomment"></div>
+    <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.42/dist/twikoo.all.min.js"></script>
+    <script>
+      twikoo.init({
+        envId: "{{ .Site.Params.twikoo.envId }}",
+        el: "#tcomment",
+        path: window.location.pathname,
+        lang: "zh-CN"
+      });
+    </script>
+    <noscript>评论区需要启用 JavaScript。</noscript>
+  </section>
+{{ end }}

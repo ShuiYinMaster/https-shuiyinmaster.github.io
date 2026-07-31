@@ -1,0 +1,64 @@
+baseURL = "https://shuiyinmaster.github.io/"
+languageCode = "zh-CN"
+defaultContentLanguage = "zh-cn"
+title = "SHUIYIN"
+enableGitInfo = false
+summaryLength = 40
+
+[pagination]
+  pagerSize = 12
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+  style = "github"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  # ── 站点标识（会出现在页脚的图纸标题栏里）─────────────────
+  owner       = "SHUIYIN"
+  subtitle    = "写给 Process Simulate 二次开发的人"
+  intro       = "C# / .NET 4.8 插件开发、机器人焊接路径规划、可达性验证、CATIA 桥接。踩过的坑都记在这里。"
+  platform    = "PS 2402"
+  lang        = "C# 7.3"
+  repo        = "https://github.com/ShuiYinMaster/TxTools"
+  repoLabel   = "ShuiYinMaster/TxTools"
+  drawingNo   = "TX-BLOG-001"
+
+  # ── 评论系统：giscus | twikoo | none ──────────────────────
+  # giscus  = 用 GitHub Discussions，零维护，但读者需要 GitHub 账号
+  # twikoo  = 免登录评论，需要自己部署 Vercel / 腾讯云函数
+  commentSystem = "giscus"
+
+  [params.giscus]
+    repo         = "ShuiYinMaster/ShuiYinMaster.github.io"
+    repoId       = "在 giscus.app 生成后填这里"
+    category     = "Announcements"
+    categoryId   = "在 giscus.app 生成后填这里"
+    mapping      = "pathname"
+    reactions    = "1"
+    inputPosition = "top"
+    lang         = "zh-CN"
+
+  [params.twikoo]
+    envId = "https://your-twikoo-deploy.vercel.app"
+
+[menu]
+  [[menu.main]]
+    name = "插件"
+    url = "/plugins/"
+    weight = 1
+  [[menu.main]]
+    name = "笔记"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "SDK 速查"
+    url = "/sdk/"
+    weight = 3
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 4

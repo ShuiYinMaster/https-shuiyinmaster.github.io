@@ -1,0 +1,85 @@
+{{ define "main" }}
+{{ $plugins := where .Site.RegularPages "Section" "plugins" }}
+{{ $posts   := where .Site.RegularPages "Section" "posts" }}
+
+<section class="hero">
+  <h1 class="hero__title">{{ .Site.Params.subtitle }}</h1>
+  <p class="hero__lede">{{ .Site.Params.intro }}</p>
+  <div class="readout">
+    <div class="readout__cell">
+      <span class="readout__k">platform</span>
+      <span class="readout__v">{{ .Site.Params.platform }}</span>
+    </div>
+    <div class="readout__cell">
+      <span class="readout__k">language</span>
+      <span class="readout__v">{{ .Site.Params.lang }}</span>
+    </div>
+    <div class="readout__cell">
+      <span class="readout__k">plugins</span>
+      <span class="readout__v">{{ len $plugins }}</span>
+    </div>
+    <div class="readout__cell">
+      <span class="readout__k">notes</span>
+      <span class="readout__v">{{ len $posts }}</span>
+    </div>
+    <div class="readout__cell">
+      <span class="readout__k">last build</span>
+      <span class="readout__v">{{ now.Format "2006-01-02" }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="section__title"><span class="axis axis--x">X</span>TxTools 插件矩阵</h2>
+    <a class="section__more" href="{{ "plugins/" | relURL }}">全部 {{ len $plugins }} 个 →</a>
+  </div>
+
+  <table class="bom">
+    <thead>
+      <tr>
+        <th class="bom__no">No.</th>
+        <th class="bom__name">名称</th>
+        <th class="bom__desc">功能</th>
+        <th class="bom__ver">版本</th>
+        <th class="bom__date">更新</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $i, $p := first 6 $plugins }}
+      <tr>
+        <td class="bom__no">{{ printf "%02d" (add $i 1) }}</td>
+        <td class="bom__name"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></td>
+        <td class="bom__desc">{{ $p.Params.summary | default $p.Description }}</td>
+        <td class="bom__ver">{{ with $p.Params.version }}v{{ . }}{{ end }}</td>
+        <td class="bom__date">{{ $p.Date.Format "2006-01-02" }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="section__title"><span class="axis axis--y">Y</span>最新笔记</h2>
+    <a class="section__more" href="{{ "posts/" | relURL }}">按时间倒序 →</a>
+  </div>
+
+  <div class="entries">
+    {{ range first 8 $posts }}
+    <article class="entry">
+      <div class="entry__date">{{ .Date.Format "2006-01-02" }}</div>
+      <div>
+        <h3 class="entry__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="entry__summary">{{ .Params.summary | default .Summary }}</p>
+        <div class="tags">
+          {{ range .GetTerms "tags" }}
+            <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

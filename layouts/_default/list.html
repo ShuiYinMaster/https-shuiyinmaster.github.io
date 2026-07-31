@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="hero">
+  <h1 class="hero__title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="hero__lede">{{ . }}</div>{{ end }}
+</section>
+
+<section class="section">
+  {{ if eq .Section "plugins" }}
+    <table class="bom">
+      <thead>
+        <tr>
+          <th class="bom__no">No.</th>
+          <th class="bom__name">名称</th>
+          <th class="bom__desc">功能</th>
+          <th class="bom__ver">版本</th>
+          <th class="bom__date">更新</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $i, $p := .Pages }}
+        <tr>
+          <td class="bom__no">{{ printf "%02d" (add $i 1) }}</td>
+          <td class="bom__name"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></td>
+          <td class="bom__desc">{{ $p.Params.summary | default $p.Description }}</td>
+          <td class="bom__ver">{{ with $p.Params.version }}v{{ . }}{{ end }}</td>
+          <td class="bom__date">{{ $p.Date.Format "2006-01-02" }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  {{ else }}
+    <div class="entries">
+      {{ range .Paginator.Pages }}
+      <article class="entry">
+        <div class="entry__date">{{ .Date.Format "2006-01-02" }}</div>
+        <div>
+          <h2 class="entry__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="entry__summary">{{ .Params.summary | default .Summary }}</p>
+          <div class="tags">
+            {{ range .GetTerms "tags" }}
+              <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            {{ end }}
+          </div>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    {{ template "_internal/pagination.html" . }}
+  {{ end }}
+</section>
+{{ end }}
