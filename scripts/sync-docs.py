@@ -24,6 +24,12 @@ def rewrite(body, folder):
     body = '\n'.join(line.rstrip() for line in body.splitlines()) + '\n'
     return re.sub(r'(src=["\'])([^"\']+)(["\'])', lambda m: m[1]+resolve(m[2], True)+m[3], body)
 def write_doc(module):
+    if module.get('manual', False):
+        output = site/'content/plugins'/(module['slug']+'.md')
+        if not output.is_file():
+            raise FileNotFoundError(f'Manually maintained guide missing: {output}')
+        print('Preserved manually maintained guide:', module['slug'])
+        return
     path = source/module['module']/'README.md'
     body = path.read_text(encoding='utf-8-sig')
     body = re.sub(r'^# .+\n', '', body, count=1).lstrip()
@@ -41,4 +47,4 @@ assets = site/'static/images'
 assets.mkdir(parents=True, exist_ok=True)
 for name in ('recipe-controls-preview.png', 'feature-map.svg'):
     shutil.copy2(source/'docs/assets'/name, assets/name)
-print('Synced', len(modules), 'modules at', revision)
+print('Processed', len(modules), 'modules at', revision, '(manual guides preserved)')

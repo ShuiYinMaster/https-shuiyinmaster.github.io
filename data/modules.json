@@ -50,10 +50,11 @@
   },
   {
     "category": "焊点与工艺",
-    "title": "WeldAnnotator",
+    "title": "WeldAnnotator 焊点标注截图",
     "module": "WeldAnnotator",
     "slug": "weldannotator",
-    "summary": "PS 视口截图、焊点标注与 Excel 评审资料"
+    "summary": "PS 视口截图、可编辑焊点标注与 Excel 数据表图文教程",
+    "manual": true
   },
   {
     "category": "几何与布局",

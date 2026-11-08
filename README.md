@@ -17,7 +17,9 @@ Hugo 静态站，保留 GitHub Pages 部署，无外部主题、Node 或在线�
 - `static/js/main.js`：搜索与分类筛选，支持分享筛选结果 URL。
 
 从本机主项目同步：`python scripts/sync-docs.py C:/path/to/PDPS_TxTools`。
-同步会覆盖插件页；长期修改应在主项目 README 中维护，再同步。文档显示源码提交来源；相对链接转换为站内模块链接或固定提交的 GitHub 链接。
+同步会覆盖自动生成的插件页；长期修改应在主项目 README 中维护，再同步。自动同步文档显示源码提交来源；相对链接转换为站内模块链接或固定提交的 GitHub 链接。
+
+`WeldAnnotator` 已根据使用说明整理为独立图文教程，在 `data/modules.json` 中标记 `"manual": true`。同步时保留此类页面，直接维护对应的 `content/plugins/` 文件及 `static/images/` 图片，不会被 README 导入覆盖。
 
 `data/modules.json` 决定同步范围，新增模块需添加条目，并更新首页的模块数量文案。同步日期应按实际同步时间维护。
 
