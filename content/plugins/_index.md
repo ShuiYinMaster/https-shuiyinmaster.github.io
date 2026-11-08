@@ -1,4 +1,4 @@
 ---
-title: "TxTools 插件矩阵"
+title: "插件文档"
 ---
-面向 Process Simulate 2402 的 C# 插件集合，全部开源。安装方式见各插件页。
+按任务查找 TxTools 模块，阅读完整说明。

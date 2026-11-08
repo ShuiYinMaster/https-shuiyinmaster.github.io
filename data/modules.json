@@ -1,0 +1,163 @@
+[
+  {
+    "category": "机器人与路径",
+    "title": "AutoPath",
+    "module": "AutoPath",
+    "slug": "autopathplanner",
+    "summary": "进出枪点、Via、碰撞校验与可选焊点顺序优化"
+  },
+  {
+    "category": "机器人与路径",
+    "title": "RobotReachabilityChecker",
+    "module": "RobotReachabilityChecker",
+    "slug": "robotreachabilitychecker",
+    "summary": "可达性、关节限位余量、TCP 余量与静态干涉检查"
+  },
+  {
+    "category": "机器人与路径",
+    "title": "RobotBaseChecker",
+    "module": "RobotBaseChecker",
+    "slug": "robotbasechecker",
+    "summary": "BASE0 检查与批量同步"
+  },
+  {
+    "category": "机器人与路径",
+    "title": "WeldGunDefiner",
+    "module": "WeldGunDefiner",
+    "slug": "weldgundefiner",
+    "summary": "X 枪运动学、TCPF、姿态与焊钳定义"
+  },
+  {
+    "category": "焊点与工艺",
+    "title": "WeldSpotAllocator",
+    "module": "WeldSpotAllocator",
+    "slug": "weldspotallocator",
+    "summary": "焊点更新、分配、参数复制与镜像"
+  },
+  {
+    "category": "焊点与工艺",
+    "title": "WeldSpotGrouper",
+    "module": "WeldSpotGrouper",
+    "slug": "weldspotgrouper",
+    "summary": "按绑定零件归组，创建操作并迁移焊点"
+  },
+  {
+    "category": "焊点与工艺",
+    "title": "WeldPointMatrix",
+    "module": "WeldPointMatrix",
+    "slug": "weldpointmatrix",
+    "summary": "多操作点位矩阵、新增与移动点位"
+  },
+  {
+    "category": "焊点与工艺",
+    "title": "WeldAnnotator",
+    "module": "WeldAnnotator",
+    "slug": "weldannotator",
+    "summary": "PS 视口截图、焊点标注与 Excel 评审资料"
+  },
+  {
+    "category": "几何与布局",
+    "title": "LineToSolid",
+    "module": "LineToSolid",
+    "slug": "linetosolid",
+    "summary": "曲线生成矩形或圆形截面实体"
+  },
+  {
+    "category": "几何与布局",
+    "title": "AutoFance",
+    "module": "AutoFance",
+    "slug": "autofance",
+    "summary": "沿基线生成网片、立柱和可选底板"
+  },
+  {
+    "category": "几何与布局",
+    "title": "DeviceZAligner",
+    "module": "DeviceZAligner",
+    "slug": "devicezaligner",
+    "summary": "设备 Z 向落地对齐；最低点算法需实机核验"
+  },
+  {
+    "category": "跨环境与交付",
+    "title": "ExportGun",
+    "module": "ExportGun",
+    "slug": "exportgun",
+    "summary": "焊枪、焊点坐标与 CATIA / Excel 导出"
+  },
+  {
+    "category": "跨环境与交付",
+    "title": "ExportByColor",
+    "module": "ExportByColor",
+    "slug": "exportbycolor",
+    "summary": "按颜色拆分几何，导出 CGR 与网格"
+  },
+  {
+    "category": "跨环境与交付",
+    "title": "CrossEnvIO",
+    "module": "CrossEnvIO",
+    "slug": "crossenvio",
+    "summary": "结构、组件、焊点与数学数据的导出和重建"
+  },
+  {
+    "category": "跨环境与交付",
+    "title": "CatiaPartTree",
+    "module": "CatiaPartTree",
+    "slug": "catiaparttree",
+    "summary": "读取 CATIA 产品树，在 PS 建树并归类"
+  },
+  {
+    "category": "AI 与配方",
+    "title": "TxAgent",
+    "module": "Agent",
+    "slug": "txagent",
+    "summary": "进程内 AI、场景工具、C# / Python 配方与多实例协作"
+  },
+  {
+    "category": "AI 与配方",
+    "title": "McpBridge",
+    "module": "McpBridge",
+    "slug": "mcpbridge",
+    "summary": "外部 MCP 客户端与目标 PDPS 实例之间的 stdio 桥"
+  },
+  {
+    "category": "运行与界面",
+    "title": "AutoRecorder",
+    "module": "AutoRecorder",
+    "slug": "autorecorder",
+    "summary": "仿真自动录屏"
+  },
+  {
+    "category": "运行与界面",
+    "title": "LibPathSync",
+    "module": "LibPathSync",
+    "slug": "libpathsync",
+    "summary": "PS 库目录配置同步"
+  },
+  {
+    "category": "运行与界面",
+    "title": "SelectButton",
+    "module": "SelectButton",
+    "slug": "selectbutton",
+    "summary": "快捷选点与资源目录导航"
+  },
+  {
+    "category": "运行与界面",
+    "title": "ThemeTuner",
+    "module": "ThemeTuner",
+    "slug": "themetuner",
+    "summary": "统一主题配色"
+  },
+  {
+    "category": "演示",
+    "title": "SnakeGame",
+    "module": "SnakeGame",
+    "slug": "snakegame",
+    "summary": "场景贪吃蛇演示"
+  },
+  {
+    "category": "演示",
+    "title": "MechArena",
+    "module": "MechArena",
+    "slug": "mecharena",
+    "summary": "机械对战演示"
+  }
+]

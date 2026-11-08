@@ -19,12 +19,12 @@ summaryLength = 40
 [params]
   # ── 站点标识（会出现在页脚的图纸标题栏里）─────────────────
   owner       = "SHUIYIN"
-  subtitle    = "写给 Process Simulate 二次开发的人"
-  intro       = "C# / .NET 4.8 插件开发、机器人焊接路径规划、可达性验证、CATIA 桥接。踩过的坑都记在这里。"
+  subtitle    = "TxTools 项目与工程文档"
+  intro       = "面向 Process Simulate 的工程插件集。机器人路径、焊点工艺、几何布局、跨环境交付与 AI 配方，从工具能力到实际使用。"
   platform    = "PS 2402"
-  lang        = "C# 7.3"
-  repo        = "https://github.com/ShuiYinMaster/TxTools"
-  repoLabel   = "ShuiYinMaster/TxTools"
+  lang        = "C# / .NET 4.8"
+  repo        = "https://github.com/ShuiYinMaster/PDPS_TxTools"
+  repoLabel   = "ShuiYinMaster/PDPS_TxTools"
   drawingNo   = "TX-BLOG-001"
 
   # ── 评论系统：giscus | twikoo | none ──────────────────────
@@ -47,18 +47,22 @@ summaryLength = 40
 
 [menu]
   [[menu.main]]
-    name = "插件"
-    url = "/plugins/"
+    name = "项目介绍"
+    url = "/project/"
     weight = 1
   [[menu.main]]
-    name = "笔记"
-    url = "/posts/"
+    name = "快速开始"
+    url = "/guides/getting-started/"
     weight = 2
+  [[menu.main]]
+    name = "插件文档"
+    url = "/plugins/"
+    weight = 3
+  [[menu.main]]
+    name = "开发笔记"
+    url = "/posts/"
+    weight = 4
   [[menu.main]]
     name = "SDK 速查"
     url = "/sdk/"
-    weight = 3
-  [[menu.main]]
-    name = "关于"
-    url = "/about/"
-    weight = 4
+    weight = 5

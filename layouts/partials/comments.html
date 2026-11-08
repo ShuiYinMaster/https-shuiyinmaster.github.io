@@ -1,6 +1,6 @@
 {{ $sys := .Site.Params.commentSystem | default "none" }}
 
-{{ if eq $sys "giscus" }}
+{{ if and (eq $sys "giscus") (hasPrefix .Site.Params.giscus.repoId "R_") (hasPrefix .Site.Params.giscus.categoryId "DIC_") }}
   {{ $g := .Site.Params.giscus }}
   <section class="comments" id="comments">
     <h2 class="comments__label">

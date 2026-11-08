@@ -1,85 +1,11 @@
 {{ define "main" }}
-{{ $plugins := where .Site.RegularPages "Section" "plugins" }}
-{{ $posts   := where .Site.RegularPages "Section" "posts" }}
-
-<section class="hero">
-  <h1 class="hero__title">{{ .Site.Params.subtitle }}</h1>
-  <p class="hero__lede">{{ .Site.Params.intro }}</p>
-  <div class="readout">
-    <div class="readout__cell">
-      <span class="readout__k">platform</span>
-      <span class="readout__v">{{ .Site.Params.platform }}</span>
-    </div>
-    <div class="readout__cell">
-      <span class="readout__k">language</span>
-      <span class="readout__v">{{ .Site.Params.lang }}</span>
-    </div>
-    <div class="readout__cell">
-      <span class="readout__k">plugins</span>
-      <span class="readout__v">{{ len $plugins }}</span>
-    </div>
-    <div class="readout__cell">
-      <span class="readout__k">notes</span>
-      <span class="readout__v">{{ len $posts }}</span>
-    </div>
-    <div class="readout__cell">
-      <span class="readout__k">last build</span>
-      <span class="readout__v">{{ now.Format "2006-01-02" }}</span>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section__head">
-    <h2 class="section__title"><span class="axis axis--x">X</span>TxTools 插件矩阵</h2>
-    <a class="section__more" href="{{ "plugins/" | relURL }}">全部 {{ len $plugins }} 个 →</a>
-  </div>
-
-  <table class="bom">
-    <thead>
-      <tr>
-        <th class="bom__no">No.</th>
-        <th class="bom__name">名称</th>
-        <th class="bom__desc">功能</th>
-        <th class="bom__ver">版本</th>
-        <th class="bom__date">更新</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{ range $i, $p := first 6 $plugins }}
-      <tr>
-        <td class="bom__no">{{ printf "%02d" (add $i 1) }}</td>
-        <td class="bom__name"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></td>
-        <td class="bom__desc">{{ $p.Params.summary | default $p.Description }}</td>
-        <td class="bom__ver">{{ with $p.Params.version }}v{{ . }}{{ end }}</td>
-        <td class="bom__date">{{ $p.Date.Format "2006-01-02" }}</td>
-      </tr>
-      {{ end }}
-    </tbody>
-  </table>
-</section>
-
-<section class="section">
-  <div class="section__head">
-    <h2 class="section__title"><span class="axis axis--y">Y</span>最新笔记</h2>
-    <a class="section__more" href="{{ "posts/" | relURL }}">按时间倒序 →</a>
-  </div>
-
-  <div class="entries">
-    {{ range first 8 $posts }}
-    <article class="entry">
-      <div class="entry__date">{{ .Date.Format "2006-01-02" }}</div>
-      <div>
-        <h3 class="entry__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="entry__summary">{{ .Params.summary | default .Summary }}</p>
-        <div class="tags">
-          {{ range .GetTerms "tags" }}
-            <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-          {{ end }}
-        </div>
-      </div>
-    </article>
-    {{ end }}
-  </div>
-</section>
+<section class="home-hero"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> PROCESS SIMULATE · ENGINEERING TOOLKIT</p><h1>让重复的工程操作，<br>成为<span>顺手的工具。</span></h1><p class="hero-description">TxTools 是面向 Tecnomatix Process Simulate 的工程插件集。<br class="desktop-break">把路径规划、焊点处理与数据交付，串成更顺畅的日常工作流。</p><div class="actions"><a class="button button-primary" href="{{ "guides/getting-started/" | relURL }}">开始使用 <span>↗</span></a><a class="button button-secondary" href="{{ "plugins/" | relURL }}">浏览插件文档 <span>→</span></a></div><div class="hero-meta"><span>PS 2402</span><span>.NET Framework 4.8</span><span>MIT 开源</span></div></div>
+{{ partial "robot.html" . }}</section>
+<div class="project-strip"><div><strong>23</strong><span>个工具模块</span></div><div><strong>06</strong><span>类工程能力</span></div><div><strong>x64</strong><span>宿主进程内运行</span></div><a href="{{ "project/" | relURL }}">了解 TxTools 的工作方式 <span>↗</span></a></div>
+<section class="section"><div class="section__head"><div><p class="eyebrow">01 / FIND YOUR WORKFLOW</p><h2 class="section__title">从你要完成的任务开始</h2></div><a class="section__more" href="{{ "plugins/" | relURL }}">查看全部插件 ↗</a></div>
+<div class="workflow-grid">{{ range slice (dict "n" "01" "title" "机器人与路径" "text" "生成进出枪点与过渡路径，检查可达性、轴余量和机器人基坐标。" "slug" "autopathplanner" "tools" "AutoPath / Reachability / BASE0") (dict "n" "02" "title" "焊点与工艺" "text" "更新、分配、镜像与归组焊点，把操作整理成可以复核的工艺数据。" "slug" "weldspotallocator" "tools" "Allocator / Grouper / Matrix") (dict "n" "03" "title" "几何与布局" "text" "从曲线生成实体，沿基线布置围栏，让设备在场景中准确落位。" "slug" "linetosolid" "tools" "LineToSolid / AutoFance / ZAligner") (dict "n" "04" "title" "跨环境与交付" "text" "连接 Process Simulate、CATIA 与 Excel，完成结构迁移和工程资料导出。" "slug" "exportgun" "tools" "ExportGun / CrossEnvIO / CATIA") (dict "n" "05" "title" "AI 与工程配方" "text" "查询实际场景，把验证过的重复操作保存为配方，或通过 MCP 连接外部客户端。" "slug" "txagent" "tools" "TxAgent / Recipes / MCP") (dict "n" "06" "title" "运行与界面" "text" "录制仿真、同步库目录、快速选点，用小工具改善每天的操作体验。" "slug" "autorecorder" "tools" "Recorder / Select / Theme") }}
+<a class="workflow-card" href="{{ printf "plugins/%s/" .slug | relURL }}"><span class="card-number">{{ .n }} <span>↗</span></span><h3>{{ .title }}</h3><p>{{ .text }}</p><span class="tool-names">{{ .tools }}</span></a>{{ end }}</div></section>
+<section class="agent-feature"><div><p class="eyebrow">SPOTLIGHT / TXAGENT</p><h2>把一次操作，<br>变成下次的快捷方式。</h2><p>查询场景、核对参数、执行操作，再保存为可复用的配方。让 AI 与工程工具在同一个工作流里协作。</p><a class="text-link" href="{{ "plugins/txagent/" | relURL }}">了解 TxAgent 与配方 →</a></div><figure><img src="{{ "images/recipe-controls-preview.png" | relURL }}" alt="TxAgent 配方侧栏：对象选择、类型筛选、参数及执行按钮" loading="lazy"><figcaption>配方界面示例 · 模拟数据，未连接 PS 工程</figcaption></figure></section>
+<section class="section notes-section"><div class="section__head"><div><p class="eyebrow">02 / FIELD NOTES</p><h2 class="section__title">开发现场的记录</h2></div><a class="section__more" href="{{ "posts/" | relURL }}">全部笔记 ↗</a></div><div class="entries">{{ range first 3 (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}<article class="entry"><div class="entry__date">{{ .Date.Format "2006.01.02" }}</div><div><h3 class="entry__title"><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h3><p class="entry__summary">{{ .Params.summary | default .Summary }}</p></div></article>{{ end }}</div></section>
+<section class="start-banner"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>从一个具体问题开始使用 TxTools。</h2><p>准备环境、注册命令，然后选择适合当前任务的插件。</p></div><a class="button button-primary" href="{{ "guides/getting-started/" | relURL }}">安装与注册 →</a></section>
 {{ end }}
